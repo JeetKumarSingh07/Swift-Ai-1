@@ -41,7 +41,7 @@ export interface ChatMessage {
 }
 
 const DB_NAME = 'SecondBrainDB'
-const DB_VER  = 1
+const DB_VER  = 2
 let _db: IDBPDatabase | null = null
 
 async function db(): Promise<IDBPDatabase> {
@@ -52,6 +52,8 @@ async function db(): Promise<IDBPDatabase> {
       if (!d.objectStoreNames.contains('tasks'))    d.createObjectStore('tasks',    { keyPath: 'id' })
       if (!d.objectStoreNames.contains('memories')) d.createObjectStore('memories', { keyPath: 'id' })
       if (!d.objectStoreNames.contains('chats'))    d.createObjectStore('chats',    { keyPath: 'id' })
+      if (!d.objectStoreNames.contains('docs'))     d.createObjectStore('docs',     { keyPath: 'id' })
+      if (!d.objectStoreNames.contains('meetings')) d.createObjectStore('meetings', { keyPath: 'id' })
     },
   })
   return _db

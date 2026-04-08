@@ -14,10 +14,16 @@ aiRouter.post("/ai/generate", async (req, res) => {
     return;
   }
 
-  res.setHeader("Content-Type", "text/event-stream");
-  res.setHeader("Cache-Control", "no-cache");
+  res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
+  res.setHeader("Cache-Control", "no-cache, no-transform");
   res.setHeader("Connection", "keep-alive");
   res.setHeader("X-Accel-Buffering", "no");
+  res.setHeader("Transfer-Encoding", "chunked");
+  res.flushHeaders();
+
+  const flush = () => {
+    if (typeof (res as any).flush === "function") (res as any).flush();
+  };
 
   try {
     const chatMessages: { role: "system" | "user" | "assistant"; content: string }[] = [];
@@ -34,7 +40,6 @@ aiRouter.post("/ai/generate", async (req, res) => {
 
     const stream = await openai.chat.completions.create({
       model: "gpt-5-nano",
-      max_completion_tokens: 8192,
       messages: chatMessages,
       stream: true,
     });
@@ -43,17 +48,19 @@ aiRouter.post("/ai/generate", async (req, res) => {
       const content = chunk.choices[0]?.delta?.content;
       if (content) {
         res.write(`data: ${JSON.stringify({ content })}\n\n`);
+        flush();
       }
     }
 
     res.write(`data: ${JSON.stringify({ done: true })}\n\n`);
+    flush();
     res.end();
   } catch (err: any) {
-    req.log?.error({ err }, "AI generate error");
     if (!res.headersSent) {
       res.status(500).json({ error: "AI generation failed" });
     } else {
       res.write(`data: ${JSON.stringify({ error: err?.message ?? "AI generation failed" })}\n\n`);
+      flush();
       res.end();
     }
   }

@@ -16,10 +16,18 @@ interface Doc {
 
 interface Props { onStatsChange: () => void }
 
+const DB_NAME = 'SecondBrainDB'
+const DB_VER = 2
+
 async function getDB() {
-  return openDB('SecondBrainDB', 1, {
+  return openDB(DB_NAME, DB_VER, {
     upgrade(d) {
-      if (!d.objectStoreNames.contains('docs')) d.createObjectStore('docs', { keyPath: 'id' })
+      if (!d.objectStoreNames.contains('notes'))    d.createObjectStore('notes',    { keyPath: 'id' })
+      if (!d.objectStoreNames.contains('tasks'))    d.createObjectStore('tasks',    { keyPath: 'id' })
+      if (!d.objectStoreNames.contains('memories')) d.createObjectStore('memories', { keyPath: 'id' })
+      if (!d.objectStoreNames.contains('chats'))    d.createObjectStore('chats',    { keyPath: 'id' })
+      if (!d.objectStoreNames.contains('docs'))     d.createObjectStore('docs',     { keyPath: 'id' })
+      if (!d.objectStoreNames.contains('meetings')) d.createObjectStore('meetings', { keyPath: 'id' })
     },
   })
 }
