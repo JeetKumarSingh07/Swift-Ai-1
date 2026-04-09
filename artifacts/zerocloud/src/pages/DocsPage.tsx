@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Plus, Sparkles, Trash2, Search, Loader, ArrowLeft, BookOpen } from 'lucide-react'
+import { Plus, Sparkles, Trash2, Search, Loader, ArrowLeft, BookOpen, Heading1, Pilcrow, ListChecks, Quote, Minus, Table2, CheckCheck } from 'lucide-react'
 import { v4 as uuidv4 } from 'uuid'
 import { openDB } from 'idb'
 import { generateText, isModelReady } from '../lib/runanywhere'
@@ -65,6 +65,7 @@ export default function DocsPage({ onStatsChange }: Props) {
   const [summarizing, setSummarizing] = useState(false)
   const [stream, setStream] = useState('')
   const saveTimer = useRef<any>(null)
+  const editorRef = useRef<HTMLTextAreaElement | null>(null)
 
   useEffect(() => { load() }, [])
 
@@ -91,6 +92,39 @@ export default function DocsPage({ onStatsChange }: Props) {
     setContent(v)
     if (saveTimer.current) clearTimeout(saveTimer.current)
     if (selectedId) saveTimer.current = setTimeout(() => save(selectedId, title, v), 700)
+  }
+
+  function insertAtCursor(snippet: string) {
+    const el = editorRef.current
+    if (!el) {
+      onContentChange(`${content}${content ? '\n' : ''}${snippet}`)
+      return
+    }
+
+    const start = el.selectionStart ?? content.length
+    const end = el.selectionEnd ?? content.length
+    const next = `${content.slice(0, start)}${snippet}${content.slice(end)}`
+    onContentChange(next)
+
+    window.requestAnimationFrame(() => {
+      el.focus()
+      const cursor = start + snippet.length
+      el.setSelectionRange(cursor, cursor)
+    })
+  }
+
+  function insertSection(type: 'heading' | 'subheading' | 'bullets' | 'checklist' | 'quote' | 'divider' | 'table') {
+    const snippets: Record<'heading' | 'subheading' | 'bullets' | 'checklist' | 'quote' | 'divider' | 'table', string> = {
+      heading: '## New Section\n\nWrite the section body here.',
+      subheading: '### Subsection\n\nAdd supporting details here.',
+      bullets: '- Key point one\n- Key point two\n- Key point three',
+      checklist: '- [ ] Action item one\n- [ ] Action item two\n- [ ] Action item three',
+      quote: '> Add a highlighted takeaway or insight here.',
+      divider: '\n---\n',
+      table: '| Column 1 | Column 2 |\n| --- | --- |\n| Value | Value |',
+    }
+
+    insertAtCursor(snippets[type])
   }
 
   async function newDoc() {
@@ -169,7 +203,7 @@ export default function DocsPage({ onStatsChange }: Props) {
                 {d.summary && <span className="ml-auto text-[10px] text-iris">✦ AI</span>}
               </div>
               <div className="absolute right-2 top-2 hidden group-hover:flex gap-1">
-                <button onClick={e => { e.stopPropagation(); del(d.id) }} className="p-1 rounded hover:bg-rose/20 text-dim hover:text-rose">
+                <button onClick={e => { e.stopPropagation(); del(d.id) }} title="Delete document" aria-label="Delete document" className="p-1 rounded hover:bg-rose/20 text-dim hover:text-rose">
                   <Trash2 size={10} />
                 </button>
               </div>
@@ -182,7 +216,7 @@ export default function DocsPage({ onStatsChange }: Props) {
         {selected ? (
           <>
             <div className="flex items-center justify-between px-4 md:px-6 py-3 border-b border-border gap-2">
-              <button onClick={() => setSelectedId(null)} className="md:hidden p-1.5 rounded-lg hover:bg-white/10 transition-colors flex-shrink-0">
+              <button onClick={() => setSelectedId(null)} title="Back to documents" aria-label="Back to documents" className="md:hidden p-1.5 rounded-lg hover:bg-white/10 transition-colors flex-shrink-0">
                 <ArrowLeft size={18} className="text-white/60" />
               </button>
               <input value={title} onChange={e => onTitleChange(e.target.value)}
@@ -195,8 +229,18 @@ export default function DocsPage({ onStatsChange }: Props) {
                 <span className="sm:hidden">AI</span>
               </button>
             </div>
+            <div className="px-4 md:px-6 py-2 border-b border-border/80 bg-black/10 flex flex-wrap items-center gap-2 text-xs">
+              <span className="section-label mr-1">Insert section</span>
+              <button onClick={() => insertSection('heading')} className="btn-ghost px-2 py-1 text-xs"><Heading1 size={12} />Heading</button>
+              <button onClick={() => insertSection('subheading')} className="btn-ghost px-2 py-1 text-xs"><Pilcrow size={12} />Sub</button>
+              <button onClick={() => insertSection('bullets')} className="btn-ghost px-2 py-1 text-xs"><ListChecks size={12} />Bullets</button>
+              <button onClick={() => insertSection('checklist')} className="btn-ghost px-2 py-1 text-xs"><CheckCheck size={12} />Checklist</button>
+              <button onClick={() => insertSection('quote')} className="btn-ghost px-2 py-1 text-xs"><Quote size={12} />Quote</button>
+              <button onClick={() => insertSection('divider')} className="btn-ghost px-2 py-1 text-xs"><Minus size={12} />Divider</button>
+              <button onClick={() => insertSection('table')} className="btn-ghost px-2 py-1 text-xs"><Table2 size={12} />Table</button>
+            </div>
             <div className="flex-1 overflow-y-auto">
-              <textarea value={content} onChange={e => onContentChange(e.target.value)}
+              <textarea ref={editorRef} value={content} onChange={e => onContentChange(e.target.value)}
                 className="w-full h-64 bg-transparent text-text text-sm leading-7 px-4 md:px-6 py-4 focus:outline-none resize-none placeholder-dim"
                 placeholder="Write your document here…" />
               <AnimatePresence>

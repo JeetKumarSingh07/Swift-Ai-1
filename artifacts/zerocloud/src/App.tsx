@@ -8,6 +8,7 @@ import FocusModePage from './pages/FocusModePage'
 import NotesPage from './pages/NotesPage'
 import ChatPage from './pages/ChatPage'
 import WritingPage from './pages/WritingPage'
+import ResumeBuilderPage from './pages/ResumeBuilderPage'
 import VoicePage from './pages/VoicePage'
 import DocsPage from './pages/DocsPage'
 import MemoryPage from './pages/MemoryPage'
@@ -20,7 +21,7 @@ import AnalyticsPage from './pages/AnalyticsPage'
 import AITutorPage from './pages/AITutorPage'
 import { getStorageStats } from './lib/storage'
 
-export type Page = 'home' | 'search' | 'focus' | 'notes' | 'chat' | 'writing' | 'voice' | 'docs' | 'memory' | 'privacy' | 'tasks' | 'meeting' | 'language' | 'codedocs' | 'analytics' | 'tutor'
+export type Page = 'home' | 'search' | 'focus' | 'notes' | 'chat' | 'writing' | 'resume' | 'voice' | 'docs' | 'memory' | 'privacy' | 'tasks' | 'meeting' | 'language' | 'codedocs' | 'analytics' | 'tutor'
 
 export default function App() {
   const [page, setPage] = useState<Page>('home')
@@ -49,6 +50,7 @@ export default function App() {
     notes:     <NotesPage onStatsChange={refreshStats} />,
     chat:      <ChatPage />,
     writing:   <WritingPage />,
+    resume:    <ResumeBuilderPage />,
     voice:     <VoicePage />,
     docs:      <DocsPage onStatsChange={refreshStats} />,
     memory:    <MemoryPage onStatsChange={refreshStats} />,
@@ -62,7 +64,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-screen overflow-hidden" style={{ background: '#0d1117' }}>
+    <div className="flex h-screen overflow-hidden page-bg">
       <Sidebar
         page={page}
         onNavigate={handleNavigate}
@@ -73,14 +75,11 @@ export default function App() {
 
       <button
         onClick={() => setSidebarOpen(true)}
-        className="md:hidden fixed top-3 left-3 z-30 w-10 h-10 rounded-xl flex items-center justify-center transition-all"
-        style={{
-          background: 'rgba(10,16,32,0.9)',
-          border: '1px solid rgba(99,102,241,0.3)',
-          backdropFilter: 'blur(12px)',
-        }}
+        title="Open navigation"
+        aria-label="Open navigation"
+        className="md:hidden fixed top-3 left-3 z-30 w-10 h-10 rounded-xl flex items-center justify-center transition-all bg-[rgba(10,16,32,0.9)] border border-indigo-400/30 backdrop-blur-xl"
       >
-        <Menu size={18} style={{ color: '#818cf8' }} />
+        <Menu size={18} className="text-indigo-300" />
       </button>
 
       <main className="flex flex-1 overflow-hidden">

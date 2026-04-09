@@ -1,32 +1,33 @@
 import { motion, AnimatePresence } from 'framer-motion'
-import { FileText, MessageSquare, PenLine, Brain, BookOpen, Database, Shield, Zap, CheckSquare, Mic, Globe, Code2, Users, Cloud, BarChart3, Lightbulb, Home, Search, Target, X } from 'lucide-react'
+import { FileText, MessageSquare, PenLine, Brain, BookOpen, Database, Shield, Zap, CheckSquare, Mic, Globe, Code2, Users, Cloud, BarChart3, Lightbulb, Home, Search, Target, X, Briefcase } from 'lucide-react'
 import type { Page } from '../App'
 
 const NAV_GROUPS = [
   { label: 'Productivity', items: [
-    { id: 'search'   as Page, label: 'Search',     icon: Search,        badge: null,                color: '#22d3ee' },
-    { id: 'focus'    as Page, label: 'Focus Mode', icon: Target,        badge: null,                color: '#fb923c' },
+    { id: 'search'   as Page, label: 'Search',     icon: Search,        badge: null,                active: 'text-cyan-300',   indicator: 'bg-cyan-400',   badgeActive: 'bg-cyan-400/15 text-cyan-300' },
+    { id: 'focus'    as Page, label: 'Focus Mode', icon: Target,        badge: null,                active: 'text-orange-300', indicator: 'bg-orange-400', badgeActive: 'bg-orange-400/15 text-orange-300' },
   ]},
   { label: 'Create', items: [
-    { id: 'notes'    as Page, label: 'Notes',      icon: FileText,      badge: (s:any)=>s.notes,    color: '#60a5fa' },
-    { id: 'writing'  as Page, label: 'Writing',    icon: PenLine,       badge: null,                color: '#f472b6' },
-    { id: 'tasks'    as Page, label: 'Tasks',      icon: CheckSquare,   badge: (s:any)=>s.tasks,    color: '#34d399' },
+    { id: 'notes'    as Page, label: 'Notes',      icon: FileText,      badge: (s:any)=>s.notes,    active: 'text-sky-300',    indicator: 'bg-sky-400',    badgeActive: 'bg-sky-400/15 text-sky-300' },
+    { id: 'writing'  as Page, label: 'Writing',    icon: PenLine,       badge: null,                active: 'text-pink-300',   indicator: 'bg-pink-400',   badgeActive: 'bg-pink-400/15 text-pink-300' },
+    { id: 'resume'   as Page, label: 'Resume',     icon: Briefcase,     badge: null,                active: 'text-emerald-300', indicator: 'bg-emerald-400', badgeActive: 'bg-emerald-400/15 text-emerald-300' },
+    { id: 'tasks'    as Page, label: 'Tasks',      icon: CheckSquare,   badge: (s:any)=>s.tasks,    active: 'text-emerald-300', indicator: 'bg-emerald-400', badgeActive: 'bg-emerald-400/15 text-emerald-300' },
   ]},
   { label: 'AI Tools', items: [
-    { id: 'chat'     as Page, label: 'AI Chat',    icon: MessageSquare, badge: null,                color: '#818cf8' },
-    { id: 'docs'     as Page, label: 'Documents',  icon: BookOpen,      badge: null,                color: '#fb923c' },
-    { id: 'tutor'    as Page, label: 'AI Tutor',   icon: Lightbulb,     badge: null,                color: '#fbbf24' },
-    { id: 'codedocs' as Page, label: 'Code Docs',  icon: Code2,         badge: null,                color: '#4ade80' },
-    { id: 'meeting'  as Page, label: 'Meetings',   icon: Users,         badge: null,                color: '#f87171' },
+    { id: 'chat'     as Page, label: 'AI Chat',    icon: MessageSquare, badge: null,                active: 'text-indigo-300', indicator: 'bg-indigo-400', badgeActive: 'bg-indigo-400/15 text-indigo-300' },
+    { id: 'docs'     as Page, label: 'Documents',  icon: BookOpen,      badge: null,                active: 'text-orange-300', indicator: 'bg-orange-400', badgeActive: 'bg-orange-400/15 text-orange-300' },
+    { id: 'tutor'    as Page, label: 'AI Tutor',   icon: Lightbulb,     badge: null,                active: 'text-amber-300',  indicator: 'bg-amber-400',  badgeActive: 'bg-amber-400/15 text-amber-300' },
+    { id: 'codedocs' as Page, label: 'Code Docs',  icon: Code2,         badge: null,                active: 'text-emerald-300', indicator: 'bg-emerald-400', badgeActive: 'bg-emerald-400/15 text-emerald-300' },
+    { id: 'meeting'  as Page, label: 'Meetings',   icon: Users,         badge: null,                active: 'text-rose-300',   indicator: 'bg-rose-400',   badgeActive: 'bg-rose-400/15 text-rose-300' },
   ]},
   { label: 'Learn', items: [
-    { id: 'language' as Page, label: 'Languages',  icon: Globe,         badge: null,                color: '#fbbf24' },
-    { id: 'voice'    as Page, label: 'Study AI',   icon: Brain,         badge: null,                color: '#2dd4bf' },
+    { id: 'language' as Page, label: 'Languages',  icon: Globe,         badge: null,                active: 'text-amber-300',  indicator: 'bg-amber-400',  badgeActive: 'bg-amber-400/15 text-amber-300' },
+    { id: 'voice'    as Page, label: 'Study AI',   icon: Brain,         badge: null,                active: 'text-cyan-300',   indicator: 'bg-cyan-400',   badgeActive: 'bg-cyan-400/15 text-cyan-300' },
   ]},
   { label: 'Personal', items: [
-    { id: 'memory'   as Page, label: 'Memory',     icon: Database,      badge: (s:any)=>s.memories, color: '#22d3ee' },
-    { id: 'analytics' as Page, label: 'Analytics', icon: BarChart3,     badge: null,                color: '#818cf8' },
-    { id: 'privacy'  as Page, label: 'Privacy',    icon: Shield,        badge: null,                color: '#94a3b8' },
+    { id: 'memory'   as Page, label: 'Memory',     icon: Database,      badge: (s:any)=>s.memories, active: 'text-cyan-300',   indicator: 'bg-cyan-400',   badgeActive: 'bg-cyan-400/15 text-cyan-300' },
+    { id: 'analytics' as Page, label: 'Analytics', icon: BarChart3,     badge: null,                active: 'text-indigo-300', indicator: 'bg-indigo-400', badgeActive: 'bg-indigo-400/15 text-indigo-300' },
+    { id: 'privacy'  as Page, label: 'Privacy',    icon: Shield,        badge: null,                active: 'text-slate-300',  indicator: 'bg-slate-400',  badgeActive: 'bg-slate-400/15 text-slate-300' },
   ]},
 ]
 
@@ -44,28 +45,27 @@ export default function Sidebar({ page, onNavigate, stats, isOpen, onClose }: Pr
   }
 
   const sidebarContent = (
-    <aside className="w-56 flex-shrink-0 flex flex-col h-full" style={{ background: '#0a1020', borderRight: '1px solid rgba(255,255,255,0.08)' }}>
+    <aside className="w-56 flex-shrink-0 flex flex-col h-full bg-[#0a1020] border-r border-white/10">
       {/* Logo */}
-      <div className="px-4 py-5 flex items-center justify-between" style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+      <div className="px-4 py-5 flex items-center justify-between border-b border-white/10">
         <div className="flex items-center gap-3">
           <motion.div
             animate={{ boxShadow: ['0 0 12px rgba(99,102,241,0.5)','0 0 28px rgba(99,102,241,0.85)','0 0 12px rgba(99,102,241,0.5)'] }}
             transition={{ duration: 2.5, repeat: Infinity }}
-            className="w-9 h-9 rounded-2xl flex items-center justify-center flex-shrink-0"
-            style={{ background: 'linear-gradient(135deg,#6366f1,#4f46e5)' }}
+            className="w-9 h-9 rounded-2xl flex items-center justify-center flex-shrink-0 bg-gradient-to-br from-indigo-500 to-indigo-700"
           >
             <Zap size={17} className="text-white" />
           </motion.div>
           <div>
-            <div className="font-bold text-sm leading-none" style={{ color: '#f1f5f9' }}>ZeroCloud AI</div>
+            <div className="font-bold text-sm leading-none text-[#f1f5f9]">ZeroCloud AI</div>
             <div className="flex items-center gap-1.5 mt-1">
-              <div className="live-dot" style={{ width:5, height:5 }} />
-              <span className="text-[9px] font-mono font-bold tracking-widest" style={{ color:'#34d399' }}>CLOUD</span>
+              <div className="live-dot w-1.5 h-1.5" />
+              <span className="text-[9px] font-mono font-bold tracking-widest text-emerald-400">CLOUD</span>
             </div>
           </div>
         </div>
         {/* Close button - only on mobile */}
-        <button onClick={onClose} className="md:hidden p-1.5 rounded-lg hover:bg-white/10 transition-colors">
+        <button onClick={onClose} title="Close navigation" aria-label="Close navigation" className="md:hidden p-1.5 rounded-lg hover:bg-white/10 transition-colors">
           <X size={18} className="text-white/60" />
         </button>
       </div>
@@ -78,10 +78,9 @@ export default function Sidebar({ page, onNavigate, stats, isOpen, onClose }: Pr
             className={`nav-item ${page === 'home' ? 'nav-item-active' : 'nav-item-idle'}`}>
             {page === 'home' && (
               <motion.div layoutId="sidebar-indicator"
-                className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-r-full"
-                style={{ background: '#6366f1' }} />
+                className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-r-full bg-indigo-400" />
             )}
-            <Home size={14} style={{ color: page === 'home' ? '#6366f1' : undefined }} />
+            <Home size={14} className={page === 'home' ? 'text-indigo-400' : undefined} />
             <span className="flex-1 text-left font-semibold">Home</span>
           </motion.button>
         </div>
@@ -90,7 +89,7 @@ export default function Sidebar({ page, onNavigate, stats, isOpen, onClose }: Pr
           <div key={group.label}>
             <p className="section-label px-2 mb-1.5">{group.label}</p>
             <div className="space-y-0.5">
-              {group.items.map(({ id, label, icon: Icon, badge, color }) => {
+              {group.items.map(({ id, label, icon: Icon, badge, active, indicator, badgeActive }) => {
                 const isActive = page === id
                 const count = badge ? badge(stats) : 0
                 return (
@@ -98,14 +97,12 @@ export default function Sidebar({ page, onNavigate, stats, isOpen, onClose }: Pr
                     className={`nav-item ${isActive ? 'nav-item-active' : 'nav-item-idle'}`}>
                     {isActive && (
                       <motion.div layoutId="sidebar-indicator"
-                        className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-r-full"
-                        style={{ background: color }} />
+                        className={`absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-r-full ${indicator}`} />
                     )}
-                    <Icon size={14} style={{ color: isActive ? color : undefined }} />
+                    <Icon size={14} className={isActive ? active : undefined} />
                     <span className="flex-1 text-left">{label}</span>
                     {count > 0 && (
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-full font-semibold"
-                        style={{ background: isActive ? `${color}25` : 'rgba(255,255,255,0.06)', color: isActive ? color : '#64748b' }}>
+                      <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full font-semibold ${isActive ? badgeActive : 'bg-white/5 text-slate-500'}`}>
                         {count}
                       </span>
                     )}
@@ -118,13 +115,13 @@ export default function Sidebar({ page, onNavigate, stats, isOpen, onClose }: Pr
       </nav>
 
       {/* Footer */}
-      <div className="p-3" style={{ borderTop:'1px solid rgba(255,255,255,0.07)' }}>
-        <div className="px-3 py-2.5 rounded-xl" style={{ background:'rgba(99,102,241,0.08)', border:'1px solid rgba(99,102,241,0.2)' }}>
+      <div className="p-3 border-t border-white/10">
+        <div className="px-3 py-2.5 rounded-xl bg-indigo-400/8 border border-indigo-400/20">
           <div className="flex items-center gap-1.5 mb-1">
-            <Cloud size={10} style={{ color:'#818cf8' }} />
-            <span className="text-[10px] font-mono font-bold" style={{ color:'#818cf8' }}>GPT-5 Nano</span>
+            <Cloud size={10} className="text-indigo-300" />
+            <span className="text-[10px] font-mono font-bold text-indigo-300">GPT-5 Nano</span>
           </div>
-          <p className="text-[9px] leading-relaxed" style={{ color:'#475569' }}>Cloud AI · Real-time streaming ⚡</p>
+          <p className="text-[9px] leading-relaxed text-slate-500">Cloud AI · Real-time streaming ⚡</p>
         </div>
       </div>
     </aside>
@@ -148,8 +145,7 @@ export default function Sidebar({ page, onNavigate, stats, isOpen, onClose }: Pr
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={onClose}
-              className="md:hidden fixed inset-0 z-40"
-              style={{ background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)' }}
+              className="md:hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
             />
             {/* Drawer */}
             <motion.div
